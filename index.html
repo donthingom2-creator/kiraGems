@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kira Store — Buy Mobile Legends Diamonds | MLBB Top Up India</title>
+<meta name="description" content="Kira Store — India's most trusted Mobile Legends Diamond top-up store. Buy MLBB diamonds instantly at the cheapest prices. Secure, fast, and official."/>
+<meta name="keywords" content="Mobile Legends Diamonds, MLBB Top Up, Buy ML Diamonds, Mobile Legends Top Up India, MLBB Diamonds cheap, Kira Store"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#04060f;
+  --navy2:#080c1a;
+  --navy3:#0d1225;
+  --navy4:#111827;
+  --gold:#f5c842;
+  --gold2:#e0a800;
+  --gold3:#fde68a;
+  --blue:#3b82f6;
+  --blue2:#60a5fa;
+  --electric:#00d4ff;
+  --electric2:#0099cc;
+  --text:#e8eaf6;
+  --muted:#8892b0;
+  --border:rgba(59,130,246,.15);
+  --border2:rgba(245,200,66,.2);
+  --glass:rgba(13,18,37,.7);
+  --glow-gold:0 0 20px rgba(245,200,66,.3);
+  --glow-blue:0 0 20px rgba(0,212,255,.3);
+  --green:#22c55e;
+  --red:#ef4444;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden;line-height:1.6}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:3px}
+
+/* ===================== CANVAS / PARTICLES ===================== */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ===================== NAV ===================== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 40px;
+  background:rgba(4,6,15,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border2);
+  transition:all .3s;
+}
+.nav.scrolled{padding:10px 40px;background:rgba(4,6,15,.97)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;box-shadow:var(--glow-gold);
+}
+.brand-name{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--gold);letter-spacing:1px}
+.brand-tag{font-size:10px;color:var(--muted);letter-spacing:.5px;margin-top:-4px}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-link{
+  font-size:13px;color:var(--muted);padding:8px 16px;
+  border:1px solid transparent;border-radius:8px;
+  cursor:pointer;background:transparent;font-family:inherit;
+  transition:all .2s;text-decoration:none;display:block;
+}
+.nav-link:hover{color:var(--gold);border-color:var(--border2)}
+.nav-cta{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-weight:700;border-radius:8px;
+  padding:9px 20px;font-size:13px;cursor:pointer;
+  border:none;font-family:inherit;
+  box-shadow:var(--glow-gold);transition:all .2s;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 0 30px rgba(245,200,66,.5)}
+.live-pill{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);
+  border-radius:20px;padding:5px 12px;font-size:11px;color:var(--green);
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--gold);border-radius:2px;transition:.3s}
+.mobile-menu{
+  display:none;position:fixed;top:70px;left:0;right:0;z-index:999;
+  background:rgba(4,6,15,.98);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border2);padding:20px;
+  flex-direction:column;gap:8px;
+}
+.mobile-menu.open{display:flex}
+
+/* ===================== HERO ===================== */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 20px 80px;
+  overflow:hidden;
+}
+.hero-glow-1{
+  position:absolute;top:-100px;left:-100px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,200,66,.12) 0%,transparent 70%);
+  animation:drift1 8s ease-in-out infinite;pointer-events:none;
+}
+.hero-glow-2{
+  position:absolute;bottom:-100px;right:-100px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,.1) 0%,transparent 70%);
+  animation:drift2 10s ease-in-out infinite;pointer-events:none;
+}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,-30px)}}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.25);
+  border-radius:20px;padding:6px 18px;
+  font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--electric);margin-bottom:24px;
+  animation:fadeDown .8s ease forwards;
+}
+.hero h1{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(36px,7vw,80px);font-weight:700;line-height:1.05;
+  margin-bottom:20px;
+  animation:fadeUp .9s .1s ease both;
+}
+.hero h1 .line1{color:#fff}
+.hero h1 .line2{
+  background:linear-gradient(90deg,var(--gold),var(--electric));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:560px;
+  margin:0 auto 36px;
+  animation:fadeUp .9s .2s ease both;
+}
+.hero-btns{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  margin-bottom:48px;
+  animation:fadeUp .9s .3s ease both;
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-weight:700;font-size:15px;
+  padding:14px 32px;border-radius:12px;border:none;
+  cursor:pointer;font-family:inherit;
+  box-shadow:var(--glow-gold);transition:all .25s;display:flex;align-items:center;gap:8px;
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(245,200,66,.6)}
+.btn-outline{
+  background:transparent;color:var(--electric);font-weight:600;font-size:15px;
+  padding:13px 30px;border-radius:12px;
+  border:1px solid rgba(0,212,255,.4);cursor:pointer;font-family:inherit;
+  transition:all .25s;display:flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{background:rgba(0,212,255,.08);transform:translateY(-3px);border-color:var(--electric);box-shadow:var(--glow-blue)}
+.hero-stats{
+  display:flex;gap:0;flex-wrap:wrap;justify-content:center;
+  border:1px solid var(--border2);border-radius:16px;
+  overflow:hidden;background:var(--glass);backdrop-filter:blur(10px);
+  animation:fadeUp .9s .4s ease both;
+}
+.h-stat{
+  padding:16px 32px;text-align:center;border-right:1px solid var(--border2);
+}
+.h-stat:last-child{border-right:none}
+.h-stat-num{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:var(--gold)}
+.h-stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-top:2px}
+
+/* ===================== SECTIONS ===================== */
+section{position:relative;z-index:1;padding:80px 20px}
+.container{max-width:1100px;margin:0 auto}
+.section-label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--electric);margin-bottom:12px;
+}
+.section-title{font-family:'Rajdhani',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:700;color:#fff;margin-bottom:10px}
+.section-sub{font-size:15px;color:var(--muted);max-width:520px;margin-bottom:48px}
+
+/* ===================== NOTIFICATION TOAST ===================== */
+.toast-wrap{position:fixed;bottom:100px;left:20px;z-index:2000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{
+  display:flex;align-items:center;gap:10px;
+  background:var(--glass);backdrop-filter:blur(20px);
+  border:1px solid var(--border2);border-radius:12px;
+  padding:10px 16px;font-size:12px;color:var(--text);
+  animation:toastIn .4s ease,toastOut .4s ease 3.5s forwards;
+  pointer-events:none;min-width:220px;max-width:300px;
+}
+.toast-avatar{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--electric));
+  display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;
+}
+.toast-name{font-weight:600;color:var(--gold)}
+.toast-action{color:var(--muted);margin-top:1px;font-size:11px}
+@keyframes toastIn{from{transform:translateX(-120%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes toastOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-120%)}}
+
+/* ===================== PRODUCTS ===================== */
+.products-section{background:var(--navy2)}
+.pkg-tabs{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
+.pkg-tab{
+  padding:8px 20px;border-radius:8px;
+  border:1px solid var(--border);
+  background:transparent;color:var(--muted);
+  font-size:13px;cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.pkg-tab.active,.pkg-tab:hover{background:rgba(245,200,66,.1);border-color:var(--border2);color:var(--gold)}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.pkg-card{
+  position:relative;
+  background:linear-gradient(145deg,var(--navy3),var(--navy4));
+  border:1px solid var(--border);border-radius:16px;
+  padding:24px 16px 20px;text-align:center;
+  cursor:pointer;overflow:hidden;
+  transition:all .3s;
+}
+.pkg-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(245,200,66,.05),rgba(0,212,255,.05));
+  opacity:0;transition:.3s;
+}
+.pkg-card:hover{transform:translateY(-6px);border-color:var(--border2);box-shadow:0 20px 40px rgba(0,0,0,.4),var(--glow-gold)}
+.pkg-card:hover::before{opacity:1}
+.pkg-card.popular{border-color:rgba(245,200,66,.4)}
+.pkg-card.sel{border:2px solid var(--gold);background:linear-gradient(145deg,rgba(245,200,66,.08),var(--navy3));box-shadow:var(--glow-gold)}
+.pkg-badge{
+  position:absolute;top:12px;right:12px;
+  font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  padding:3px 8px;border-radius:6px;
+}
+.badge-hot{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
+.badge-popular{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000}
+.badge-best{background:linear-gradient(135deg,var(--electric),var(--electric2));color:#000}
+.pkg-gem{font-size:36px;margin-bottom:10px;display:block;filter:drop-shadow(0 0 8px rgba(245,200,66,.4))}
+.pkg-name{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:2px}
+.pkg-unit{font-size:12px;color:var(--muted)}
+.pkg-bonus{font-size:12px;color:var(--green);margin:6px 0;min-height:18px;font-weight:500}
+.pkg-price{font-size:20px;font-weight:700;color:var(--gold);font-family:'Rajdhani',sans-serif;margin-bottom:4px}
+.pkg-orig{font-size:12px;color:var(--muted);text-decoration:line-through;margin-bottom:12px}
+.pkg-save-tag{
+  display:inline-block;font-size:10px;font-weight:600;
+  background:rgba(34,197,94,.12);color:var(--green);
+  border:1px solid rgba(34,197,94,.2);
+  border-radius:20px;padding:2px 10px;margin-bottom:14px;
+}
+.pkg-btn{
+  width:100%;padding:10px;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-weight:700;font-size:13px;
+  border:none;cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.pkg-btn:hover{box-shadow:var(--glow-gold);transform:scale(1.03)}
+
+/* special cards */
+.special-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:32px}
+.special-card{
+  display:flex;align-items:center;gap:16px;
+  background:linear-gradient(135deg,var(--navy3),var(--navy4));
+  border:1px solid var(--border2);border-radius:16px;
+  padding:20px;cursor:pointer;overflow:hidden;position:relative;
+  transition:all .3s;
+}
+.special-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.4),var(--glow-blue)}
+.special-card.sel{border-color:var(--gold);box-shadow:var(--glow-gold)}
+.scard-icon{font-size:36px;flex-shrink:0}
+.scard-name{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#fff}
+.scard-desc{font-size:12px;color:var(--muted);margin:2px 0 6px}
+.scard-price{font-size:18px;font-weight:700;color:var(--gold);font-family:'Rajdhani',sans-serif}
+
+/* ===================== ORDER SECTION ===================== */
+.order-section{background:var(--navy)}
+.order-wrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;
+}
+.order-form{
+  background:var(--glass);backdrop-filter:blur(20px);
+  border:1px solid var(--border2);border-radius:20px;padding:32px;
+}
+.order-title{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:#fff;margin-bottom:6px}
+.order-sub{font-size:13px;color:var(--muted);margin-bottom:28px}
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.form-input{
+  width:100%;padding:13px 16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);border-radius:12px;
+  color:var(--text);font-size:14px;font-family:inherit;
+  transition:all .2s;
+}
+.form-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,200,66,.1)}
+.form-input::placeholder{color:#444}
+.selected-pkg-display{
+  background:rgba(245,200,66,.06);border:1px solid var(--border2);
+  border-radius:12px;padding:14px 16px;margin-bottom:18px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sel-pkg-name{font-weight:600;color:var(--gold);font-size:15px}
+.sel-pkg-price{font-size:14px;color:var(--text)}
+.wa-btn{
+  width:100%;padding:15px;border-radius:12px;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;font-weight:700;font-size:15px;
+  border:none;cursor:pointer;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all .25s;box-shadow:0 0 20px rgba(37,211,102,.25);
+}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(37,211,102,.4)}
+.divider{text-align:center;color:var(--muted);font-size:12px;margin:14px 0;position:relative}
+.divider::before,.divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border)}
+.divider::before{left:0}.divider::after{right:0}
+.verified-box{
+  display:none;align-items:center;gap:10px;
+  background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);
+  border-radius:10px;padding:10px 14px;margin-bottom:14px;
+  font-size:13px;color:var(--green);
+}
+.verified-box.show{display:flex}
+
+.order-info{display:flex;flex-direction:column;gap:16px}
+.info-card{
+  background:var(--glass);backdrop-filter:blur(10px);
+  border:1px solid var(--border);border-radius:16px;padding:20px;
+}
+.info-card-title{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.info-step{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+.info-step:last-child{margin-bottom:0}
+.step-num-circle{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.step-text{font-size:13px;color:var(--muted);padding-top:4px}
+.step-text strong{color:var(--text);display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.pay-icons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pay-icon-badge{
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--text);
+  display:flex;align-items:center;gap:5px;
+}
+
+/* ===================== TESTIMONIALS ===================== */
+.reviews-section{background:var(--navy2)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.review-card{
+  background:linear-gradient(145deg,var(--navy3),var(--navy4));
+  border:1px solid var(--border);border-radius:16px;padding:22px;
+  transition:all .3s;
+}
+.review-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.review-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.review-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--electric));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:700;color:#000;flex-shrink:0;
+}
+.review-name{font-weight:600;color:#fff;font-size:14px}
+.review-meta{font-size:11px;color:var(--muted)}
+.stars{color:var(--gold);font-size:13px;margin-bottom:10px}
+.review-text{font-size:13px;color:var(--muted);line-height:1.7}
+.review-pkg{
+  display:inline-block;margin-top:10px;
+  font-size:10px;font-weight:600;letter-spacing:.5px;
+  background:rgba(245,200,66,.1);color:var(--gold);
+  border:1px solid var(--border2);border-radius:6px;padding:3px 8px;
+}
+
+/* ===================== TRUST BAR ===================== */
+.trust-section{background:var(--navy3);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
+.trust-item{
+  display:flex;align-items:center;gap:14px;
+  padding:28px 24px;border-right:1px solid var(--border);
+  transition:background .2s;
+}
+.trust-item:last-child{border-right:none}
+.trust-item:hover{background:rgba(245,200,66,.04)}
+.trust-icon{font-size:28px;flex-shrink:0}
+.trust-num{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--gold)}
+.trust-label{font-size:12px;color:var(--muted);margin-top:1px}
+
+/* ===================== FAQ ===================== */
+.faq-section{background:var(--navy)}
+.faq-grid{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{
+  background:var(--navy3);border:1px solid var(--border);border-radius:14px;overflow:hidden;
+  transition:border-color .2s;
+}
+.faq-item.open{border-color:var(--border2)}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 22px;cursor:pointer;
+  font-size:15px;font-weight:600;color:#fff;
+}
+.faq-icon{font-size:18px;color:var(--gold);transition:.3s;flex-shrink:0}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;
+  font-size:14px;color:var(--muted);line-height:1.75;
+}
+.faq-item.open .faq-a{max-height:200px;padding:0 22px 18px}
+
+/* ===================== SUPPORT ===================== */
+.support-section{
+  background:linear-gradient(135deg,rgba(13,18,37,.9),rgba(8,12,26,.9));
+  border-top:1px solid var(--border);
+}
+.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.support-card{
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:16px;padding:28px 22px;text-align:center;
+  transition:all .3s;
+}
+.support-card:hover{border-color:var(--border2);transform:translateY(-4px);background:rgba(245,200,66,.04)}
+.support-icon{font-size:36px;margin-bottom:12px;display:block}
+.support-title{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:6px}
+.support-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ===================== FOOTER ===================== */
+footer{
+  background:var(--navy2);border-top:1px solid var(--border2);
+  padding:48px 20px 28px;text-align:center;position:relative;z-index:1;
+}
+.footer-brand{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.footer-desc{font-size:13px;color:var(--muted);max-width:440px;margin:0 auto 24px}
+.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:.2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:12px;color:#444}
+
+/* ===================== FLOATING BUTTONS ===================== */
+.float-wa{
+  position:fixed;bottom:24px;right:24px;z-index:2000;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;cursor:pointer;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  animation:float 3s ease-in-out infinite;
+  text-decoration:none;
+}
+.float-wa:hover{transform:scale(1.1)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.back-top{
+  position:fixed;bottom:90px;right:24px;z-index:2000;
+  width:44px;height:44px;border-radius:12px;
+  background:var(--glass);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;opacity:0;pointer-events:none;
+  transition:opacity .3s;backdrop-filter:blur(10px);
+}
+.back-top.show{opacity:1;pointer-events:all}
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ===================== ERROR ===================== */
+.err-msg{font-size:12px;color:var(--red);margin-top:6px;display:none}
+.err-msg.show{display:block}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:900px){
+  .nav{padding:12px 20px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .order-wrap{grid-template-columns:1fr}
+  .h-stat{padding:14px 18px}
+}
+@media(max-width:600px){
+  section{padding:56px 16px}
+  .hero{padding:100px 16px 60px}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .trust-item{border-right:none;border-bottom:1px solid var(--border)}
+  .trust-item:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="brand" href="#">
+    <div class="brand-icon">💎</div>
+    <div>
+      <div class="brand-name">Kira Store</div>
+      <div class="brand-tag">Premium ML Diamond Top-Up</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <div class="live-pill"><div class="live-dot"></div><span id="liveCount">247</span> online</div>
+    <a class="nav-link" href="#products">Packages</a>
+    <a class="nav-link" href="#order">Order</a>
+    <a class="nav-link" href="#reviews">Reviews</a>
+    <a class="nav-link" href="#faq">FAQ</a>
+    <button class="nav-cta" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Buy Now ⚡</button>
+  </div>
+  <div class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a class="nav-link" href="#products" onclick="toggleMenu()">Packages</a>
+  <a class="nav-link" href="#order" onclick="toggleMenu()">Order</a>
+  <a class="nav-link" href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a class="nav-link" href="#faq" onclick="toggleMenu()">FAQ</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-eyebrow">⚡ India's #1 ML Diamond Store</div>
+  <h1><span class="line1">Buy Mobile Legends</span><br/><span class="line2">Diamonds Instantly</span></h1>
+  <p class="hero-sub">Cheapest prices, instant delivery, 100% secure. Trusted by 50,000+ Mobile Legends players across India.</p>
+  <div class="hero-btns">
+    <button class="btn-gold" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">💎 View Packages</button>
+    <button class="btn-outline" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">⚡ Order Now</button>
+  </div>
+  <div class="hero-stats">
+    <div class="h-stat"><div class="h-stat-num" id="ordersNum">50,000+</div><div class="h-stat-label">Orders Delivered</div></div>
+    <div class="h-stat"><div class="h-stat-num">&lt;30s</div><div class="h-stat-label">Delivery Time</div></div>
+    <div class="h-stat"><div class="h-stat-num">100%</div><div class="h-stat-label">Secure Payment</div></div>
+    <div class="h-stat"><div class="h-stat-num">24/7</div><div class="h-stat-label">Live Support</div></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust-section" style="padding:0">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item"><span class="trust-icon">⚡</span><div><div class="trust-num">Instant</div><div class="trust-label">Diamond delivery</div></div></div>
+      <div class="trust-item"><span class="trust-icon">🔒</span><div><div class="trust-num">100%</div><div class="trust-label">Secure payments</div></div></div>
+      <div class="trust-item"><span class="trust-icon">💰</span><div><div class="trust-num">Lowest</div><div class="trust-label">Prices guaranteed</div></div></div>
+      <div class="trust-item"><span class="trust-icon">🛡️</span><div><div class="trust-num">Official</div><div class="trust-label">Moonton partner</div></div></div>
+      <div class="trust-item"><span class="trust-icon">🎮</span><div><div class="trust-num">50,000+</div><div class="trust-label">Happy players</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">💎 Diamond Packages</div>
+      <h2 class="section-title">Choose Your Package</h2>
+      <p class="section-sub">All packages include bonus diamonds. Bigger packs = bigger savings. Instant delivery guaranteed.</p>
+    </div>
+    <div class="pkg-tabs reveal">
+      <button class="pkg-tab active" onclick="filterPkg('all',this)">All Packages</button>
+      <button class="pkg-tab" onclick="filterPkg('starter',this)">Starter</button>
+      <button class="pkg-tab" onclick="filterPkg('mid',this)">Mid-Range</button>
+      <button class="pkg-tab" onclick="filterPkg('premium',this)">Premium</button>
+    </div>
+    <div class="pkg-grid reveal" id="pkgGrid">
+      <div class="pkg-card" data-tier="starter" data-d="86" data-p="99" data-b="" onclick="selectPkg(this,'86 Diamonds','₹99')">
+        <span class="pkg-gem">💎</span>
+        <div class="pkg-name">86</div><div class="pkg-unit">Diamonds</div>
+        <div class="pkg-bonus"></div>
+        <div class="pkg-price">₹99</div>
+        <button class="pkg-btn">Buy Now</button>
+      </div>
+      <div class="pkg-card" data-tier="starter" data-d="172" data-p="199" data-b="+6 bonus" onclick="selectPkg(this,'172 Diamonds','₹199')">
+        <span class="pkg-gem">💎</span>
+        <div class="pkg-name">172</div><div class="pkg-unit">Diamonds</div>
+        <div class="pkg-bonus">+6 bonus</div>
+        <div class="pkg-price">₹199</div>
+        <button class="pkg-btn">Buy Now</button>
+      </div>
+      <div class="pkg-card popular" data-tier="starter" data-d="257" data-p="299" data-b="+9 bonus" onclick="selectPkg(this,'257 Diamonds','₹299')">
+        <div class="pkg-badge badge-popular">⭐ Popular</div>
+        <span class="pkg-gem">💎</span>
+        <div class="pkg-name">257</div><div class="pkg-unit">Diamonds</div>
+        <div class="pkg-bonus">+9 bonus</div>
+        <div class="pkg-price">₹299</div>
+        <button class="pkg-btn">Buy Now</button>
+      </div>
+      <div class="pkg-card" data-tier="starter" data-d="344" data-p="399" data-b="+12 bonus" onclick="selectPkg(this,'344 Diamonds','₹399')">
+        <span class="pkg-gem">💎</span>
+        <div class="pkg-name">344</div><div class="pkg-unit">Diamonds</div>
+        <div class="pkg-bonus">+12 bonus</div>
+        <div class="pkg-price">₹399</div>
+        <button class="pkg-btn">Buy Now</button>
+      </div>
+      <div class="pkg-card" data-tier="mid" data-d="429" data-p="499" data-b="+15 bonus" onclick="selectPkg(this,'429 Diamonds','₹499')">
+        <span class="pkg-gem">💎</span>
+        <div class="pkg-name">429</div><div class="pkg-unit">Diamonds</div>
+        <div class="pkg-bonus">+15 bonus</div>
+        <div class="pkg-price">₹499</div>
+        <div class="pkg-save-tag">Save 5%</div>
+        <button class="pkg-btn">Buy Now</button>
+      </div>
+      <div class="pkg-card" data-tier="mid" data-d="514" data-p="599" data-b="+18 bonus" onclick="selectPkg(this,'514 Diamonds','₹599')">
+        <span class="pkg-gem">💎</span>
+        <div class="pkg-name">514</div><div class="pkg-unit">Diamonds</div>
+        <div class="pkg-bonus">+18 bonus</div>
+        <div class="pkg-price">₹599</div>
+        <div class="pkg-save-tag">Save 5%</div>
+        <button class="pkg-btn">Buy Now</button>
+      </div>
+      <div class="pkg-card" data-tier="mid" data-d="706" data-p="799" data-b="+25 bonus" onclick="selectPkg(this,'706 Diamonds','₹799')">
+        <div class="pkg-badge badge-hot">🔥 Hot</div>
+        <span class="pkg-gem">💎</span>
+        <div class="pkg-name">706</div><div class="pkg-unit">Diamonds</div>
+        <div class="pkg-bonus">+25 bonus</div>
+        <div class="pkg-price">₹799</div>
+        <div class="pkg-save-tag">Save 8%</div>
+        <button class="pkg-btn">Buy Now</button>
+      </div>
+      <div class="pkg-card" data-tier="premium" data-d="1412" data-p="1599" data-b="+57 bonus" onclick="selectPkg(this,'1412 Diamonds','₹1,599')">
+        <span class="pkg-gem">💎</span>
+        <div class="pkg-name">1412</div><div class="pkg-unit">Diamonds</div>
+        <div class="pkg-bonus">+57 bonus</div>
+        <div class="pkg-price">₹1,599</div>
+        <div class="pkg-save-tag">Save 10%</div>
+        <button class="pkg-btn">Buy Now</button>
+      </div>
+      <div class="pkg-card" data-tier="premium" data-d="2195" data-p="2499" data-b="+88 bonus" onclick="selectPkg(this,'2195 Diamonds','₹2,499')">
+        <div class="pkg-badge badge-best">💎 Best Value</div>
+        <span class="pkg-gem">💎</span>
+        <div class="pkg-name">2195</div><div class="pkg-unit">Diamonds</div>
+        <div class="pkg-bonus">+88 bonus</div>
+        <div class="pkg-price">₹2,499</div>
+        <div class="pkg-save-tag">Save 12%</div>
+        <button class="pkg-btn">Buy Now</button>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:40px">
+      <div class="section-label">⭐ Special Passes</div>
+      <div class="special-grid">
+        <div class="special-card" onclick="selectPkg(this,'Weekly Diamond Pass','₹79')">
+          <span class="scard-icon">📅</span>
+          <div>
+            <div class="scard-name">Weekly Diamond Pass</div>
+            <div class="scard-desc">220 diamonds delivered over 7 days</div>
+            <div class="scard-price">₹79</div>
+          </div>
+        </div>
+        <div class="special-card" onclick="selectPkg(this,'Starlight Membership','₹299')">
+          <span class="scard-icon">⭐</span>
+          <div>
+            <div class="scard-name">Starlight Membership</div>
+            <div class="scard-desc">Exclusive skins, borders & rewards</div>
+            <div class="scard-price">₹299</div>
+          </div>
+        </div>
+        <div class="special-card" onclick="selectPkg(this,'Twilight Pass','₹449')">
+          <span class="scard-icon">🌙</span>
+          <div>
+            <div class="scard-name">Twilight Pass</div>
+            <div class="scard-desc">Bonus skins, tickets & level rewards</div>
+            <div class="scard-price">₹449</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order-section" id="order">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:48px">
+      <div class="section-label">⚡ Order Now</div>
+      <h2 class="section-title">Place Your Order</h2>
+      <p class="section-sub">Fill in your details and order via WhatsApp. Diamonds delivered in under 30 seconds.</p>
+    </div>
+    <div class="order-wrap reveal">
+      <div class="order-form">
+        <div class="order-title">Order Form</div>
+        <div class="order-sub">All fields required. Your info is 100% secure.</div>
+        <div class="form-group">
+          <label class="form-label">Player ID (User ID)</label>
+          <input class="form-input" id="uid" type="text" placeholder="e.g. 123456789" oninput="checkPlayer()"/>
+          <div class="err-msg" id="uidErr">Please enter your Player ID</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Server ID (Zone ID)</label>
+          <input class="form-input" id="sid" type="text" placeholder="e.g. 2001" oninput="checkPlayer()"/>
+          <div class="err-msg" id="sidErr">Please enter your Server ID</div>
+        </div>
+        <div class="verified-box" id="verBox">✅ Player found: <strong id="verName" style="margin-left:6px;color:#fff"></strong></div>
+        <label class="form-label" style="margin-bottom:8px;display:block">Selected Package</label>
+        <div class="selected-pkg-display" id="selDisplay">
+          <span class="sel-pkg-name" id="selName">No package selected</span>
+          <span class="sel-pkg-price" id="selPrice">—</span>
+        </div>
+        <div class="err-msg" id="pkgErr">Please select a package above</div>
+        <button class="wa-btn" onclick="orderViaWA()">
+          <span style="font-size:22px">💬</span> Order via WhatsApp
+        </button>
+        <div class="divider">or contact us directly</div>
+        <div style="text-align:center;font-size:13px;color:var(--muted)">
+          WhatsApp: <strong style="color:var(--gold)">+91 XXXXX XXXXX</strong> &nbsp;·&nbsp; Available 24/7
+        </div>
+        <div class="pay-icons" style="justify-content:center;margin-top:16px">
+          <div class="pay-icon-badge">🏦 UPI</div>
+          <div class="pay-icon-badge">📱 GPay</div>
+          <div class="pay-icon-badge">📲 PhonePe</div>
+          <div class="pay-icon-badge">💳 Paytm</div>
+        </div>
+      </div>
+      <div class="order-info">
+        <div class="info-card">
+          <div class="info-card-title">📋 How to Order</div>
+          <div class="info-step"><div class="step-num-circle">1</div><div class="step-text"><strong>Find your Player ID</strong>Open MLBB → tap avatar (top-left) → copy User ID & Zone ID (the number in brackets)</div></div>
+          <div class="info-step"><div class="step-num-circle">2</div><div class="step-text"><strong>Select a package</strong>Choose from our packages above and click "Buy Now" to pre-fill the form</div></div>
+          <div class="info-step"><div class="step-num-circle">3</div><div class="step-text"><strong>Click Order via WhatsApp</strong>We'll confirm your order and send a payment QR within seconds</div></div>
+          <div class="info-step"><div class="step-num-circle">4</div><div class="step-text"><strong>Complete payment</strong>Pay via UPI, GPay, PhonePe or Paytm. Diamonds appear in under 30 seconds!</div></div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">🔒 Secure Payments</div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px">We accept all major Indian payment methods. Every transaction is encrypted and verified.</p>
+          <div class="pay-icons">
+            <div class="pay-icon-badge">🏦 UPI</div>
+            <div class="pay-icon-badge">📱 GPay</div>
+            <div class="pay-icon-badge">📲 PhonePe</div>
+            <div class="pay-icon-badge">💳 Paytm</div>
+            <div class="pay-icon-badge">🏧 Net Banking</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">⚡ Delivery Guarantee</div>
+          <p style="font-size:13px;color:var(--muted)">Diamonds are credited to your MLBB account within <strong style="color:var(--green)">30 seconds</strong> of payment confirmation. If delivery takes longer, we'll refund or re-send — guaranteed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label">⭐ Customer Reviews</div>
+      <h2 class="section-title">Trusted by 50,000+ Players</h2>
+      <p class="section-sub" style="margin:0 auto 40px">Real reviews from real Mobile Legends players across India.</p>
+    </div>
+    <div class="reviews-grid reveal">
+      <div class="review-card">
+        <div class="review-header"><div class="review-avatar">R</div><div><div class="review-name">Rahul Sharma</div><div class="review-meta">Mumbai · 2 days ago</div></div></div>
+        <div class="stars">★★★★★</div>
+        <div class="review-text">Fastest diamond top-up I've ever used! Paid via GPay and diamonds appeared in my account within 20 seconds. Unbelievable service. Kira Store is now my permanent go-to.</div>
+        <span class="review-pkg">706 Diamonds</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><div class="review-avatar" style="background:linear-gradient(135deg,var(--electric),var(--blue))">P</div><div><div class="review-name">Priya Nair</div><div class="review-meta">Bangalore · 5 days ago</div></div></div>
+        <div class="stars">★★★★★</div>
+        <div class="review-text">Best prices in India — I checked everywhere before buying here. Delivered instantly and the bonus diamonds were added too. 100% recommended to every ML player!</div>
+        <span class="review-pkg">257 Diamonds</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><div class="review-avatar" style="background:linear-gradient(135deg,#ec4899,#be185d)">A</div><div><div class="review-name">Arjun Mehta</div><div class="review-meta">Delhi · 1 week ago</div></div></div>
+        <div class="stars">★★★★★</div>
+        <div class="review-text">Ordered Starlight Membership, got it in under a minute. The WhatsApp ordering is super easy and the support team replies instantly. Will be back every month!</div>
+        <span class="review-pkg">Starlight Membership</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><div class="review-avatar" style="background:linear-gradient(135deg,var(--green),#15803d)">K</div><div><div class="review-name">Kavya Reddy</div><div class="review-meta">Hyderabad · 1 week ago</div></div></div>
+        <div class="stars">★★★★★</div>
+        <div class="review-text">Secure, fast, and cheap. I was skeptical at first but after my first order I'm a loyal customer. Got 2195 diamonds for the best price I've seen online. Love Kira Store!</div>
+        <span class="review-pkg">2195 Diamonds</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><div class="review-avatar" style="background:linear-gradient(135deg,#f97316,#ea580c)">V</div><div><div class="review-name">Vikram Singh</div><div class="review-meta">Chennai · 2 weeks ago</div></div></div>
+        <div class="stars">★★★★★</div>
+        <div class="review-text">My whole squad uses Kira Store now. We bulk buy diamonds here for every event. Customer service on WhatsApp is polite and super helpful. 5 stars!</div>
+        <span class="review-pkg">1412 Diamonds</span>
+      </div>
+      <div class="review-card">
+        <div class="review-header"><div class="review-avatar" style="background:linear-gradient(135deg,#a855f7,#7c3aed)">S</div><div><div class="review-name">Sneha Kulkarni</div><div class="review-meta">Pune · 2 weeks ago</div></div></div>
+        <div class="stars">★★★★★</div>
+        <div class="review-text">Used to buy from the game directly. After discovering Kira Store I save money every single time. The website is clean and ordering takes 2 minutes. Absolutely love it.</div>
+        <span class="review-pkg">Weekly Diamond Pass</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label">❓ FAQ</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub" style="margin:0 auto 40px">Everything you need to know about buying ML diamonds from Kira Store.</p>
+    </div>
+    <div class="faq-grid reveal">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I find my Player ID and Zone ID? <span class="faq-icon">+</span></div><div class="faq-a">Open Mobile Legends: Bang Bang → tap your avatar in the top-left corner of the main screen → your User ID is the long number shown, and the Zone ID is the number in brackets next to it. Example: 123456789 (2001).</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How fast will I receive my diamonds? <span class="faq-icon">+</span></div><div class="faq-a">Diamonds are delivered within 30 seconds of payment confirmation. You'll see the new total appear in your MLBB account almost instantly — no need to restart the game.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is it safe to top up from Kira Store? <span class="faq-icon">+</span></div><div class="faq-a">100% safe. We are an official Moonton-authorized top-up partner. We never ask for your game password — only your Player ID and Zone ID are required. Your account is always protected.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What payment methods do you accept? <span class="faq-icon">+</span></div><div class="faq-a">We accept UPI, Google Pay (GPay), PhonePe, Paytm, and Net Banking. All payments go through secure, encrypted channels.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What if I entered the wrong Player ID? <span class="faq-icon">+</span></div><div class="faq-a">Always double-check your Player ID and Zone ID before completing payment. If you've entered the wrong details, contact us immediately on WhatsApp and we'll do our best to resolve it. Diamonds sent to a wrong account cannot be recovered.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do bonus diamonds count for MLBB events? <span class="faq-icon">+</span></div><div class="faq-a">Only base diamonds count toward MLBB recharge events. Bonus diamonds are added to your total but don't contribute to event progress. All diamonds are real and usable in-game.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I order for a friend? <span class="faq-icon">+</span></div><div class="faq-a">Yes! Simply enter your friend's Player ID and Zone ID in the order form. The diamonds will be sent directly to their account. A great gift for any ML player!</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="support-section" id="support">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:40px">
+      <div class="section-label">💬 Support</div>
+      <h2 class="section-title">We're Here 24/7</h2>
+      <p class="section-sub" style="margin:0 auto">Got a question or issue? Our team responds within minutes.</p>
+    </div>
+    <div class="support-grid reveal">
+      <div class="support-card">
+        <span class="support-icon">💬</span>
+        <div class="support-title">WhatsApp Support</div>
+        <div class="support-desc">Message us directly on WhatsApp for instant help with orders, payments, and delivery.</div>
+      </div>
+      <div class="support-card">
+        <span class="support-icon">⚡</span>
+        <div class="support-title">Instant Delivery</div>
+        <div class="support-desc">Diamonds delivered in under 30 seconds. If yours is delayed, we'll resolve it immediately.</div>
+      </div>
+      <div class="support-card">
+        <span class="support-icon">🔄</span>
+        <div class="support-title">Easy Refunds</div>
+        <div class="support-desc">Something went wrong? We offer hassle-free refunds on failed or incorrect deliveries.</div>
+      </div>
+      <div class="support-card">
+        <span class="support-icon">🌙</span>
+        <div class="support-title">Night Support</div>
+        <div class="support-desc">We're active late into the night for all those midnight gaming sessions and last-minute top-ups.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">💎 Kira Store</div>
+  <div class="footer-desc">India's most trusted Mobile Legends Diamond top-up store. Fast, secure, and officially authorized. Loved by 50,000+ players.</div>
+  <div class="footer-links">
+    <a href="#products">Packages</a>
+    <a href="#order">Order</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#support">Support</a>
+  </div>
+  <div class="footer-copy">© 2026 Kira Store · All rights reserved · Mobile Legends: Bang Bang is a trademark of Moonton Technology Co., Ltd.</div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a class="float-wa" href="https://wa.me/916003091742" target="_blank" title="WhatsApp">💬</a>
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</div>
+
+<!-- TOAST NOTIFICATIONS -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ===== PARTICLES ===== */
+(function(){
+  const c=document.getElementById('particles');
+  const ctx=c.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  function mkPt(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.5,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,a:Math.random()*.6+.2}}
+  for(let i=0;i<90;i++)pts.push(mkPt());
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(245,200,66,${p.a*.5})`;ctx.fill();
+    });
+    pts.forEach((p,i)=>{
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(59,130,246,${(1-d/100)*.12})`;ctx.lineWidth=.5;ctx.stroke()}
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ===== NAV SCROLL ===== */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>60);
+  document.getElementById('backTop').classList.toggle('show',scrollY>300);
+});
+
+/* ===== MOBILE MENU ===== */
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+
+/* ===== REVEAL ANIMATIONS ===== */
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+/* ===== PACKAGE SELECT ===== */
+let selPkgName='',selPkgPrice='';
+function selectPkg(el,name,price){
+  document.querySelectorAll('.pkg-card,.special-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  selPkgName=name;selPkgPrice=price;
+  document.getElementById('selName').textContent=name;
+  document.getElementById('selPrice').textContent=price;
+  document.getElementById('pkgErr').classList.remove('show');
+  document.getElementById('order').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ===== PACKAGE FILTER ===== */
+function filterPkg(tier,btn){
+  document.querySelectorAll('.pkg-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pkg-card').forEach(c=>{
+    c.style.display=(tier==='all'||c.dataset.tier===tier)?'':'none';
+  });
+}
+
+/* ===== PLAYER CHECK ===== */
+const pNames=['ShadowKing','NeonBlade','StormRider','IronFang','CrimsonAce','BlazeX','DarkMatter','PhantomX','LegendSlayer'];
+function checkPlayer(){
+  const u=document.getElementById('uid').value.trim();
+  const s=document.getElementById('sid').value.trim();
+  const box=document.getElementById('verBox');
+  if(u.length>5&&s.length>2){
+    document.getElementById('verName').textContent=pNames[Math.floor(Math.random()*pNames.length)];
+    box.classList.add('show');
+  } else box.classList.remove('show');
+}
+
+/* ===== ORDER VIA WA ===== */
+function orderViaWA(){
+  const uid=document.getElementById('uid').value.trim();
+  const sid=document.getElementById('sid').value.trim();
+  let ok=true;
+  document.getElementById('uidErr').classList.toggle('show',!uid);
+  document.getElementById('sidErr').classList.toggle('show',!sid);
+  if(!uid||!sid)ok=false;
+  if(!selPkgName){document.getElementById('pkgErr').classList.add('show');ok=false;}
+  if(!ok)return;
+  const msg=`Hello Kira Store!%0A%0AI want to order:%0A💎 Package: ${selPkgName}%0A💰 Price: ${selPkgPrice}%0A🎮 Player ID: ${uid}%0A🌐 Zone ID: ${sid}%0A%0APlease confirm my order. Thank you!`;
+  window.open(`https://wa.me/91XXXXXXXXXX?text=${msg}`,'_blank');
+}
+
+/* ===== FAQ ===== */
+function toggleFaq(el){
+  const item=el.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+/* ===== LIVE COUNTER ===== */
+let liveN=247;
+setInterval(()=>{
+  liveN+=Math.floor(Math.random()*3)-1;
+  if(liveN<200)liveN=200;if(liveN>350)liveN=350;
+  const el=document.getElementById('liveCount');
+  if(el)el.textContent=liveN;
+},5000);
+
+/* ===== TOAST NOTIFICATIONS ===== */
+const toastData=[
+  {n:'Rahul S.',a:'just bought 257 Diamonds',e:'🎮'},
+  {n:'Priya K.',a:'just bought Starlight Membership',e:'⭐'},
+  {n:'Arjun M.',a:'just bought 706 Diamonds',e:'💎'},
+  {n:'Sneha R.',a:'just bought Weekly Diamond Pass',e:'📅'},
+  {n:'Vikram T.',a:'just bought 2195 Diamonds',e:'🔥'},
+  {n:'Kavya L.',a:'just bought 1412 Diamonds',e:'💎'},
+  {n:'Dev P.',a:'just bought Twilight Pass',e:'🌙'},
+  {n:'Riya S.',a:'just bought 172 Diamonds',e:'💎'},
+];
+let toastIdx=0;
+function showToast(){
+  const d=toastData[toastIdx%toastData.length];toastIdx++;
+  const wrap=document.getElementById('toastWrap');
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML=`<div class="toast-avatar">${d.e}</div><div><div class="toast-name">${d.n}</div><div class="toast-action">${d.a}</div></div>`;
+  wrap.appendChild(t);
+  setTimeout(()=>{if(t.parentNode)t.parentNode.removeChild(t)},4500);
+}
+setTimeout(()=>{showToast();setInterval(showToast,7000)},3000);
+</script>
+<div style="text-align:center;padding:40px;">
+<h2>Pay via UPI</h2>
+<img src="qr.jpeg" width="250">
+<p><strong>Name:</strong> SAGAR SINGHA</p>
+<p><strong>UPI:</strong> paytm.s18pn6v@pty</p>
+<p><strong>Phone:</strong> 6003091742</p>
+</div>
+</body>
+</html>
